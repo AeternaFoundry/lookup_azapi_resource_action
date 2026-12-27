@@ -13,6 +13,8 @@ Optional:
     - response_export_values
     - retry
     - sensitive_response_export_values
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
@@ -32,6 +34,9 @@ EOT
       randomization_factor = optional(number)
     }))
     sensitive_response_export_values = optional(any)
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
 }
 
